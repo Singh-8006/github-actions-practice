@@ -12,3 +12,13 @@ jobs:
 
       - name: Read File
         run: cat .github/workflows/hello.txt
+
+      - name: Check Secret
+        env:
+          MY_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret received successfully!"
+          else
+            echo "Secret not found!"
+          fi
